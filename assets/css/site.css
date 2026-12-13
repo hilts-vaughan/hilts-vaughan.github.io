@@ -1,3 +1,8 @@
+/* Keep centered content aligned whether or not the page needs a scrollbar. */
+html {
+  scrollbar-gutter: stable;
+}
+
 .site-header {
   border-bottom: 1px solid #d8d8d8;
   margin-bottom: 3rem;
@@ -49,6 +54,14 @@
   margin-bottom: 1.6rem;
 }
 
+/* Keep header link colors identical in snapshots, hover, and visited states. */
+.site-header a,
+.site-header a:visited,
+.site-header a:hover,
+.site-header a:focus-visible {
+  color: #1d7484;
+}
+
 .site-bio {
   border-left: 5px solid #1d7484;
   padding-left: 1rem;
@@ -94,6 +107,15 @@ a:hover {
   outline: 2px solid currentColor;
   outline-offset: 2px;
   text-decoration-style: solid;
+}
+
+/* Hover is reset during navigation; keep the persistent header unchanged.
+   Keyboard focus remains visible through the outline above. */
+.site-intro a:hover,
+.site-nav a:hover {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .social-links a:hover,
@@ -203,6 +225,13 @@ a:hover {
 }
 
 @media (prefers-color-scheme: dark) {
+  .site-header a,
+  .site-header a:visited,
+  .site-header a:hover,
+  .site-header a:focus-visible {
+    color: #ffffff;
+  }
+
   .site-header,
   .related-posts,
   .site-footer {

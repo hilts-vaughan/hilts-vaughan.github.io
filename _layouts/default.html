@@ -13,17 +13,18 @@
 
   <link rel="stylesheet" href="/assets/css/vendor/sakura-1.5.1.css" type="text/css">
   <link rel="stylesheet" href="/assets/css/vendor/sakura-dark-1.5.1.css" type="text/css" media="screen and (prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  {% if page.comments %}
+  <link rel="stylesheet" href="/assets/css/site.css" blocking="render">
+  <link rel="expect" href="#site-content" blocking="render">
   <link rel="stylesheet" href="/assets/css/bluesky-comments.css">
-  {% endif %}
+  <script src="/assets/js/bluesky-comments.js" defer></script>
+  <script src="/assets/js/navigation.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     {% include sidebar.html %}
   </header> 
 
-  <main class="site-content">
+  <main id="site-content" class="site-content">
     {{ content }}
   </main>
 

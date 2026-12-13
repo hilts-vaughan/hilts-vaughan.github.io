@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+function initializeBlueskyComments() {
   const container = document.getElementById("bluesky-comments");
   if (!container) return;
 
@@ -10,7 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Set up stale-while-revalidate loading
   loadBlueskyComments({ webUrl: bskyWebUrl, author: bskyAuthor, pageTitle, pagePath, pageUrl }, container);
-});
+}
+
+document.addEventListener("DOMContentLoaded", initializeBlueskyComments);
+document.addEventListener("site:navigated", initializeBlueskyComments);
 
 const CACHE_TTL = 10 * 60 * 1000; // 10 minutes cache expiration
 
@@ -22,12 +25,14 @@ async function loadBlueskyComments(context, container) {
     webUrl = webUrl || await discoverBlueskyPostUri(context);
     if (!webUrl) {
       if (composeUrl) {
+        if (!container.isConnected) return;
         updateReplyButton(composeUrl, "Start thread on Bluesky");
         renderSeedPrompt(container, composeUrl, context);
         return;
       }
       throw new Error("No matching Bluesky post URI could be resolved.");
     }
+    if (!container.isConnected) return;
     updateReplyButton(webUrl);
 
     const parsed = parseBlueskyUrl(webUrl);
@@ -71,6 +76,7 @@ async function loadBlueskyComments(context, container) {
     console.error("Bluesky comments error:", error);
     const fallbackUrl = composeUrl || webUrl;
     if (fallbackUrl) {
+      if (!container.isConnected) return;
       updateReplyButton(fallbackUrl, composeUrl ? "Start thread on Bluesky" : "Reply on Bluesky");
       renderSeedPrompt(container, fallbackUrl, context);
       return;
